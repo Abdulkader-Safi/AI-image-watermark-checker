@@ -1,4 +1,4 @@
-# Detecter
+<p><img src="public/logo.svg" alt="detecter · AI watermark checker" width="304" height="120"></p>
 
 Check whether an image was made with AI by reading the watermarks and metadata AI tools leave inside the file. Everything runs in your browser; no file is uploaded.
 
@@ -40,6 +40,12 @@ bun run build
 ```
 
 The scanner lives in `src/lib/ai-watermark.ts`, the UI in `src/features/watermark-checker.tsx`, and the tests in `tests/ai-watermark.test.ts`.
+
+## Design
+
+The UI follows the ink and lime style: near-black ink surfaces, one lime accent, square corners, 1px hairlines, no shadows, Schibsted Grotesk for UI text and JetBrains Mono for machine data. Dark is the default; the sun/moon button in the top bar switches to the warm paper light theme.
+
+Brand assets live in `public/`: `logo.svg` (lockup), `favicon.svg` (mark), and `og-image.png` (1200 × 630 social card).
 
 ## License
 

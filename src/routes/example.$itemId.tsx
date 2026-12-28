@@ -49,11 +49,13 @@ function ExamplePage() {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-6 p-6">
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+        <p className="font-mono text-[11px]/3.5 font-medium tracking-[0.04em] text-muted-foreground uppercase">
           Routing example
         </p>
-        <h1 className="font-heading text-2xl font-semibold">{name}</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="font-heading text-[28px]/[34px] font-bold tracking-[-0.01em]">
+          {name}
+        </h1>
+        <p className="text-sm/5 text-muted-foreground">
           Loaded <code className="font-mono text-foreground">{itemId}</code> in
           the route loader at {loadedAt}.
         </p>
@@ -62,7 +64,7 @@ function ExamplePage() {
       <div
         role="tablist"
         aria-label="Example tabs"
-        className="flex w-fit gap-1 rounded-lg border border-border bg-muted/50 p-1"
+        className="flex w-fit gap-4 border-b border-line"
       >
         {TABS.map((value) => (
           <Link
@@ -76,8 +78,8 @@ function ExamplePage() {
             aria-selected={tab === value}
             className={
               tab === value
-                ? "rounded-md bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-sm"
-                : "rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+                ? "-mb-px border-b-2 border-accent-bg px-0.5 pb-2 text-xs font-medium text-foreground"
+                : "-mb-px border-b-2 border-transparent px-0.5 pb-2 text-xs font-medium text-muted-foreground hover:text-foreground"
             }
           >
             {value}
@@ -85,7 +87,7 @@ function ExamplePage() {
         ))}
       </div>
 
-      <div className="rounded-lg border border-border p-4 text-sm leading-relaxed">
+      <div className="border border-line bg-surface p-4 text-sm/5">
         {tab === "details" ? (
           <p>
             <strong className="font-medium">{name}</strong> was returned by the
@@ -117,7 +119,7 @@ function ExamplePage() {
         </Button>
       </div>
 
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs/4.5 text-muted-foreground">
         Visit <code className="font-mono">/example/missing</code> for the
         not-found boundary or <code className="font-mono">/example/error</code>{" "}
         for the error boundary.
@@ -134,9 +136,9 @@ function ExamplePending() {
       className="mx-auto flex max-w-xl flex-col gap-3 p-6"
     >
       <span className="sr-only">Loading item</span>
-      <div className="h-4 w-28 animate-pulse rounded bg-muted" />
-      <div className="h-8 w-56 animate-pulse rounded bg-muted" />
-      <div className="h-20 animate-pulse rounded-lg bg-muted" />
+      <div className="h-4 w-28 animate-pulse bg-raised" />
+      <div className="h-8 w-56 animate-pulse bg-raised" />
+      <div className="h-20 animate-pulse border border-line bg-raised" />
     </div>
   )
 }
