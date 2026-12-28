@@ -8,6 +8,17 @@ const EXTENSIONS: Record<string, string> = {
 
 const JPEG_QUALITY = 0.92
 
+// Keeps zip entries from colliding when two uploads share a file name.
+export function uniqueName(name: string, used: Set<string>): string {
+  const ext = name.match(/\.[^.]+$/)?.[0] ?? ""
+  const stem = name.slice(0, name.length - ext.length)
+  let candidate = name
+  let n = 2
+  while (used.has(candidate)) candidate = `${stem}-${n++}${ext}`
+  used.add(candidate)
+  return candidate
+}
+
 // Re-encodes through a canvas so no EXIF, XMP, C2PA, or text chunks survive.
 // GIF cannot be encoded by canvas, so it comes out as PNG.
 export async function stripMetadata(file: File): Promise<File> {

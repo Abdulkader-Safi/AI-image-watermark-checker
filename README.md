@@ -13,11 +13,11 @@ Live demo: https://abdulkader-safi.github.io/AI-image-watermark-checker/
 - WebP EXIF and XMP chunks
 - Names of common AI generators (Midjourney, DALL-E, OpenAI, Adobe Firefly, Stable Diffusion, ComfyUI, and others)
 
-It supports JPEG, PNG, WebP, and GIF up to 50 MB.
+It supports JPEG, PNG, WebP, and GIF up to 50 MB each. You can pick, drop, or drag several images at once; dragging files anywhere on the page opens a full-page drop zone, even while results are on screen.
 
 ## Strip metadata
 
-After a scan, "Download without metadata" re-encodes the image through a canvas and saves a new file with no C2PA, EXIF, XMP, or text metadata. PNG stays PNG, JPEG stays JPEG, WebP stays WebP, and GIF comes out as PNG. JPEG and WebP are re-compressed at quality 0.92, and colour profiles are dropped. Invisible pixel watermarks such as SynthID may survive.
+After a scan, "Download without metadata" re-encodes the image through a canvas and saves a new file with no C2PA, EXIF, XMP, or text metadata. PNG stays PNG, JPEG stays JPEG, WebP stays WebP, and GIF comes out as PNG. JPEG and WebP are re-compressed at quality 0.92, and colour profiles are dropped. Invisible pixel watermarks such as SynthID may survive. With more than one image checked, "Download all (.zip)" cleans each file, re-scans it, and bundles them into one zip; duplicate names get a numeric suffix.
 
 ## What it cannot see
 
