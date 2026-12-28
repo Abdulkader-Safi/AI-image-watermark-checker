@@ -15,6 +15,10 @@ Live demo: https://abdulkader-safi.github.io/AI-image-watermark-checker/
 
 It supports JPEG, PNG, WebP, and GIF up to 50 MB.
 
+## Strip metadata
+
+After a scan, "Download without metadata" re-encodes the image through a canvas and saves a new file with no C2PA, EXIF, XMP, or text metadata. PNG stays PNG, JPEG stays JPEG, WebP stays WebP, and GIF comes out as PNG. JPEG and WebP are re-compressed at quality 0.92, and colour profiles are dropped. Invisible pixel watermarks such as SynthID may survive.
+
 ## What it cannot see
 
 - Invisible pixel watermarks such as Google SynthID

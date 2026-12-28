@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import type { ChangeEvent, DragEvent } from "react"
 import {
   IconAlertTriangle,
+  IconDownload,
   IconFileSearch,
   IconInfoCircle,
   IconPhotoUp,
@@ -18,6 +19,7 @@ import {
   type Finding,
   type ScanReport,
 } from "@/lib/ai-watermark"
+import { stripMetadata } from "@/lib/strip-metadata"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
@@ -47,6 +49,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 const MAX_FILE_BYTES = 50 * 1024 * 1024
 
 type Result = {
+  file: File
   name: string
   size: number
   previewUrl: string
@@ -56,6 +59,8 @@ type Result = {
 export function WatermarkChecker() {
   const [result, setResult] = useState<Result | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [cleanError, setCleanError] = useState<string | null>(null)
+  const [cleaning, setCleaning] = useState(false)
   const [busy, setBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -71,6 +76,8 @@ export function WatermarkChecker() {
     const request = ++requestRef.current
     setResult(null)
     setError(null)
+    setCleanError(null)
+    setCleaning(false)
     setBusy(true)
 
     if (file.size > MAX_FILE_BYTES) {
@@ -83,6 +90,7 @@ export function WatermarkChecker() {
       const report = await scanImage(await file.arrayBuffer())
       if (request !== requestRef.current) return
       setResult({
+        file,
         name: file.name,
         size: file.size,
         previewUrl: URL.createObjectURL(file),
@@ -104,7 +112,32 @@ export function WatermarkChecker() {
     requestRef.current++
     setResult(null)
     setError(null)
+    setCleanError(null)
+    setCleaning(false)
     setBusy(false)
+  }
+
+  const downloadClean = async () => {
+    if (!result) return
+    setCleaning(true)
+    setCleanError(null)
+    try {
+      const clean = await stripMetadata(result.file)
+      const check = await scanImage(await clean.arrayBuffer())
+      if (check.findings.length > 0) throw new Error("Metadata left behind")
+      const url = URL.createObjectURL(clean)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = clean.name
+      document.body.append(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    } catch {
+      setCleanError("Could not prepare a clean copy of this image.")
+    } finally {
+      setCleaning(false)
+    }
   }
 
   const onInputChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -271,11 +304,35 @@ export function WatermarkChecker() {
               )}
             </section>
 
-            <div>
-              <Button variant="outline" size="sm" onClick={reset}>
-                <IconRotate data-icon="inline-start" />
-                Check another image
-              </Button>
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  disabled={cleaning}
+                  onClick={() => void downloadClean()}
+                >
+                  {cleaning ? (
+                    <Spinner data-icon="inline-start" />
+                  ) : (
+                    <IconDownload data-icon="inline-start" />
+                  )}
+                  {cleaning ? "Preparing…" : "Download without metadata"}
+                </Button>
+                <Button variant="outline" size="sm" onClick={reset}>
+                  <IconRotate data-icon="inline-start" />
+                  Check another image
+                </Button>
+              </div>
+              {cleanError ? (
+                <p className="text-xs text-destructive">{cleanError}</p>
+              ) : (
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Re-saves the pixels into a new file with no C2PA, EXIF, XMP, or
+                  text metadata. Invisible pixel watermarks such as SynthID may
+                  survive, and JPEG or WebP copies are re-compressed. GIF copies
+                  come out as PNG.
+                </p>
+              )}
             </div>
           </div>
         </div>
