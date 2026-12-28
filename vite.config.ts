@@ -6,6 +6,8 @@ import { defineConfig } from "vite"
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Set by .github/workflows/deploy.yml to "/<repo>/" when hosted on GitHub Pages.
+  base: process.env.BASE_PATH ?? "/",
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     react(),
