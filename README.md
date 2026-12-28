@@ -41,16 +41,6 @@ bun run build
 
 The scanner lives in `src/lib/ai-watermark.ts`, the UI in `src/features/watermark-checker.tsx`, and the tests in `tests/ai-watermark.test.ts`.
 
-## Deploying to GitHub Pages
+## License
 
-1. In the repository, open Settings, then Pages, and set Source to "GitHub Actions".
-2. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds the app and deploys `dist`.
-
-The workflow builds with `BASE_PATH=/<repo>/` (or `/` for a `<user>.github.io` repo) and copies `index.html` to `404.html` so deep links work.
-
-To test a Pages build locally:
-
-```bash
-BASE_PATH=/<repo>/ bun run build
-bunx vite preview
-```
+MIT. See [LICENSE](LICENSE).
